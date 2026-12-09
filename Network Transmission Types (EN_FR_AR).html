@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Network Transmission Types</title>
+<meta name="claude:search" content="Interactive trilingual (English, French, Arabic) course on network transmission types. Animated demos of simplex, half and full duplex, analog vs digital signals, unicast, broadcast, multicast, anycast, wired and wireless media, plus a short quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--tx:#1b2433;--mu:#5d6b82;--ac:#2f7d4f;--ac2:#e8f3ec;--bd:#dde3ec;--hi:#e0902b;--bl:#2f6fd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#182131;--tx:#e8edf5;--mu:#97a5bd;--ac:#5fc08a;--ac2:#1d3326;--bd:#2a3750;--hi:#f0a94a;--bl:#6aa2f5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#182131;--tx:#e8edf5;--mu:#97a5bd;--ac:#5fc08a;--ac2:#1d3326;--bd:#2a3750;--hi:#f0a94a;--bl:#6aa2f5;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+header b{font-size:15px}
+.lg{display:flex;gap:6px}.lb{border:1px solid var(--bd);background:none;color:var(--tx);padding:5px 10px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.lb.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#pg{position:fixed;top:0;inset-inline-start:0;height:3px;background:var(--hi);width:0;z-index:9}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.hero{text-align:center;padding:26px 0 8px}.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:16px 0;opacity:0;transform:translateY(24px);transition:.6s}
+.card.in{opacity:1;transform:none}
+h2{margin:0 0 10px;font-size:20px;color:var(--ac)}h3{margin:14px 0 6px;font-size:16px}
+p{margin:6px 0}.mu{color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 13px;cursor:pointer;font:inherit;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{border:2px solid var(--bd);border-radius:14px;padding:12px;text-align:center;cursor:pointer;background:var(--card);color:var(--tx);font:inherit;transition:.25s}
+.tile span{display:block;font-size:28px}.tile.on{border-color:var(--ac);background:var(--ac2);transform:scale(1.03)}
+.box{background:var(--ac2);border-radius:12px;padding:12px;margin:10px 0;min-height:60px}
+.trk{direction:ltr;display:flex;align-items:center;gap:6px;margin:14px 0}
+.dev{font-size:34px;width:46px;text-align:center}
+.lanes{flex:1}.lane{position:relative;height:24px}
+.lane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--bd)}
+.pk{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--hi);box-shadow:0 0 8px var(--hi)}
+.tag{direction:ltr;text-align:center;font-size:12px;color:var(--mu)}
+svg{width:100%;height:auto;display:block}
+.ln{stroke:var(--bd);stroke-width:1.5}.nd{fill:var(--card);stroke:var(--mu);stroke-width:2;transition:.3s}
+.nd.hit{fill:var(--ac);stroke:var(--ac)}.nd.dim{opacity:.3}
+.vis{height:90px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;direction:ltr}
+.wire{width:80%;height:6px;background:var(--mu);border-radius:3px;position:relative}
+.wire i{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--hi);animation:run 1.6s linear infinite}
+@keyframes run{from{left:0}to{left:calc(100% - 14px)}}
+.ant{font-size:34px;z-index:2}.rg{position:absolute;width:30px;height:30px;border:2px solid var(--bl);border-radius:50%;animation:rg 2.4s ease-out infinite;opacity:0}
+@keyframes rg{from{transform:scale(1);opacity:.9}to{transform:scale(4.5);opacity:0}}
+.chips span{background:var(--ac2);border-radius:99px;padding:4px 12px;font-size:14px;animation:pop .4s backwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.q{font-weight:600}.opt{display:block;width:100%;text-align:start;margin:6px 0}
+.opt.ok{background:#2f7d4f;color:#fff}.opt.no{background:#c0443a;color:#fff}
+.bits{direction:ltr;text-align:center;font:600 18px monospace;letter-spacing:4px;color:var(--bl);min-height:26px}
+</style></head><body>
+<div id="pg"></div>
+<header><b>📡 Network</b><div class="lg"><button class="lb" data-l="en">EN</button><button class="lb" data-l="fr">FR</button><button class="lb" data-l="ar">عربي</button></div></header>
+<main>
+<div class="hero"><h1 data-i="title"></h1><p data-i="sub"></p></div>
+
+<section class="card"><h2 data-i="s1"></h2><p data-i="def"></p>
+<p class="mu" data-i="hint"></p>
+<div class="tiles" id="tiles"></div><div class="box" id="eld"></div>
+<div class="trk"><div class="dev">💻</div><div class="lanes"><div class="tag">TCP/IP</div><div class="lane" id="l1"></div></div><div class="dev">📱</div></div>
+<button class="btn on" id="send"></button></section>
+
+<section class="card"><h2 data-i="s2"></h2>
+<h3 data-i="sA"></h3><p class="mu" data-i="sAq"></p>
+<div class="row" id="mb"></div>
+<div class="trk"><div class="dev">🖥️</div><div class="lanes"><div class="lane" id="d1"></div><div class="lane" id="d2"></div></div><div class="dev">🖥️</div></div>
+<div class="box" id="mt"></div>
+<p class="mu" data-i="rem"></p>
+
+<h3 data-i="sB"></h3><div class="row" id="gb"></div>
+<svg viewBox="0 0 300 100"><path id="sg" fill="none" stroke="var(--bl)" stroke-width="3" stroke-linejoin="round"/></svg>
+<div class="bits" id="bits"></div><div class="box" id="gt"></div>
+
+<h3 data-i="sC"></h3><p class="mu" data-i="sCq"></p>
+<div class="row" id="cb"></div>
+<svg viewBox="0 0 300 200" id="cs"></svg>
+<div class="box" id="ct"></div>
+
+<h3 data-i="sD"></h3><div class="row" id="wb"></div>
+<div class="vis" id="wv"></div><p id="wd"></p><div class="row chips" id="wc"></div></section>
+
+<section class="card"><h2 data-i="qt"></h2><div id="qz"></div></section>
+</main>
+<script>
+const T={
+en:{title:"Network Transmission Types",sub:"Course 01 · Describe the types of network transmission",s1:"1. What is a network transmission?",def:"The process of transferring data (digital or analog information) from one point to another through a channel or medium.",hint:"4 essential elements — tap each one:",send:"▶ Send data",s2:"2. Types of transmission",sA:"A. By transmission mode (direction)",sAq:"In which directions can data flow?",rem:"In practice, hybrid networks contain all three link types.",sB:"B. By signal nature",sC:"C. By diffusion mode (destination)",sCq:"How are packets delivered from a source to one or more destinations?",sD:"D. By physical medium",qt:"🎯 Quick quiz",next:"Next →",again:"Try again",score:"Your score",ex:"Example",ok:"Correct! ",no:"Not quite. ",
+e:{tx:["Transmitter (Source)","The device that generates and sends the data (computer, server, smartphone…)."],rx:["Receiver (Destination)","The device that receives the data sent."],ch:["Channel (Medium)","The physical medium (copper cable, optical fibre) or wireless one (radio waves) linking sender and receiver."],pr:["Protocol","The rules (like TCP/IP) governing formatting, coding, error control and correct interpretation of the data."]},
+m:{s:["Simplex","Data flows in one direction only, permanently.","TV broadcast; keyboard → computer."],h:["Half-duplex","Both directions, but not at the same time. When one transmits, the other can't receive.","Walkie-talkie."],f:["Full-duplex","Both directions at the same time, independently.","Phone call; modern Ethernet (twisted pairs separate sending and receiving)."]},
+g:{a:["Analog","The signal varies continuously in amplitude and frequency, like a sine wave. Historically used for voice on traditional phone lines (PSTN)."],d:["Digital","The signal is a sequence of discrete values made of bits (0 and 1). Universal in modern networks and the Internet for reliability and speed."]},
+c:{u:["Unicast · one to one","One source, one destination.","Web browsing."],b:["Broadcast · one to all","Sent to all devices in the same broadcast domain (local network).","ARP message to discover a MAC address."],m:["Multicast · one to a group","Sent to a specific group of subscribed devices, without flooding the others.","Live video streaming, group videoconference."],a:["Anycast · one to the nearest","Sent to a group of possible receivers but delivered only to the nearest/best one in routing terms.","IPv6, content delivery networks (CDN)."]},
+w:{w:["Wired","Guided physical media. Twisted pairs (Ethernet RJ45), coaxial cables, and optical fibre (light pulses, very high throughput).",["Twisted pair","Coaxial","Optical fibre"]],l:["Wireless","Unguided media using electromagnetic waves through space.",["Wi-Fi","Bluetooth","4G/5G","Satellite"]]},
+qz:[["A walkie-talkie is an example of…",["Simplex","Half-duplex","Full-duplex"],1],["Which signal uses bits 0 and 1?",["Analog","Digital"],1],["An ARP message to find a MAC address uses…",["Unicast","Broadcast","Anycast"],1],["Which medium carries data as light pulses?",["Coaxial","Twisted pair","Optical fibre"],2]]},
+fr:{title:"Les types de transmission réseau",sub:"Cours 01 · Décrire les types de transmission réseau",s1:"1. Définition d'une transmission réseau",def:"Processus de transfert de données (sous forme d'information numérique ou analogique) d'un point à un autre à travers un canal ou un support de communication.",hint:"4 éléments fondamentaux — touchez-les :",send:"▶ Envoyer des données",s2:"2. Les types de transmission",sA:"A. Selon le mode de transmission (directionnalité)",sAq:"Dans quelles directions les données peuvent-elles circuler ?",rem:"Dans la pratique, on trouve des réseaux hybrides contenant les trois types de liaisons.",sB:"B. Selon la nature du signal",sC:"C. Selon le mode de diffusion (destination)",sCq:"Comment les paquets sont-ils acheminés d'une source vers un ou plusieurs destinataires ?",sD:"D. Selon le support physique",qt:"🎯 Quiz rapide",next:"Suivant →",again:"Recommencer",score:"Votre score",ex:"Exemple",ok:"Exact ! ",no:"Pas tout à fait. ",
+e:{tx:["L'émetteur (Source)","L'appareil qui génère et envoie les données (ordinateur, serveur, smartphone, etc.)."],rx:["Le récepteur (Destination)","L'appareil qui reçoit les données envoyées."],ch:["Le support (Canal)","Le médium physique (câble en cuivre, fibre optique) ou immatériel (ondes radio) qui relie l'émetteur au récepteur."],pr:["Le protocole","L'ensemble des règles (comme TCP/IP) qui régissent le formatage, le codement, le contrôle d'erreur et la bonne interprétation des données."]},
+m:{s:["Simplex (unidirectionnel)","Les données circulent dans un seul sens et de manière permanente.","Diffusion d'une chaîne de télévision ; clavier vers l'unité centrale."],h:["Half-duplex (semi-duplex)","Les données circulent dans les deux sens, mais pas en même temps. Lorsqu'un appareil émet, il ne peut pas recevoir.","Un talkie-walkie."],f:["Full-duplex (simultané)","Les données circulent dans les deux sens en même temps et de manière indépendante.","Conversation téléphonique ; Ethernet moderne (paires torsadées séparant émission et réception)."]},
+g:{a:["Analogique","Le signal varie de manière continue en amplitude et en fréquence, comme une onde sinusoïdale. Historiquement utilisée pour la voix sur les lignes téléphoniques traditionnelles (RTC)."],d:["Numérique","Le signal est une suite de valeurs discrètes représentées par des bits (0 et 1). Mode universel des réseaux modernes et d'Internet pour la fiabilité et la vitesse."]},
+c:{u:["Unicast · un vers un","Une source unique et un destinataire unique.","Navigation web."],b:["Broadcast · un vers tous","Envoyées à tous les appareils du même domaine de diffusion (réseau local).","Message ARP de découverte d'adresse MAC."],m:["Multicast · un vers un groupe","Envoyées à un groupe spécifique d'appareils abonnés, sans saturer les autres machines.","Streaming vidéo en direct, visioconférence de groupe."],a:["Anycast · un vers le plus proche","Envoyé à un groupe de récepteurs potentiels, mais acheminé uniquement vers le nœud le plus proche ou le plus optimal en termes de routage.","IPv6, réseaux de diffusion de contenu (CDN)."]},
+w:{w:["Filaire (câblé)","Supports matériels guidés : paires torsadées (Ethernet RJ45), câbles coaxiaux, et fibre optique (impulsions lumineuses, très hauts débits).",["Paires torsadées","Coaxial","Fibre optique"]],l:["Sans fil (wireless)","Supports non guidés basés sur la propagation d'ondes électromagnétiques dans l'espace.",["Wi-Fi","Bluetooth","4G/5G","Satellite"]]},
+qz:[["Un talkie-walkie est un exemple de…",["Simplex","Half-duplex","Full-duplex"],1],["Quel signal utilise des bits 0 et 1 ?",["Analogique","Numérique"],1],["Un message ARP pour trouver une adresse MAC utilise…",["Unicast","Broadcast","Anycast"],1],["Quel support transmet les données par impulsions lumineuses ?",["Coaxial","Paire torsadée","Fibre optique"],2]]},
+ar:{title:"أنواع النقل في الشبكات",sub:"الدرس 01 · وصف أنواع النقل الشبكي",s1:"1. تعريف النقل الشبكي",def:"عملية نقل البيانات (معلومات رقمية أو تماثلية) من نقطة إلى أخرى عبر قناة أو وسط اتصال.",hint:"أربعة عناصر أساسية — اضغط على كل عنصر:",send:"▶ إرسال بيانات",s2:"2. أنواع النقل",sA:"أ. حسب نمط الإرسال (اتجاه التدفق)",sAq:"في أي اتجاهات يمكن أن تسير البيانات؟",rem:"عمليًا توجد شبكات هجينة تضم الأنواع الثلاثة من الوصلات.",sB:"ب. حسب طبيعة الإشارة",sC:"ج. حسب نمط البثّ (الوجهة)",sCq:"كيف تُوصَل الحزم من مصدر إلى وجهة أو عدة وجهات؟",sD:"د. حسب الوسط المادي",qt:"🎯 اختبار سريع",next:"التالي ←",again:"إعادة",score:"نتيجتك",ex:"مثال",ok:"أحسنت! ",no:"ليس تمامًا. ",
+e:{tx:["المُرسِل (المصدر)","الجهاز الذي يولّد البيانات ويرسلها (حاسوب، خادم، هاتف ذكي…)."],rx:["المُستقبِل (الوجهة)","الجهاز الذي يستقبل البيانات المرسلة."],ch:["وسط النقل (القناة)","الوسط المادي (كابل نحاسي، ألياف ضوئية) أو اللاسلكي (موجات الراديو) الذي يربط المُرسِل بالمُستقبِل."],pr:["بروتوكول الاتصال","مجموعة القواعد (مثل TCP/IP) التي تنظّم تنسيق البيانات وترميزها ومراقبة الأخطاء وحسن تفسير البيانات."]},
+m:{s:["أحادي الاتجاه (Simplex)","تسير البيانات في اتجاه واحد فقط وبشكل دائم.","بثّ قناة تلفزيونية؛ لوحة المفاتيح إلى الحاسوب."],h:["نصف ثنائي (Half-Duplex)","تسير البيانات في الاتجاهين لكن ليس في الوقت نفسه. حين يرسل جهاز لا يستطيع أن يستقبل.","جهاز اللاسلكي (ووكي توكي)."],f:["ثنائي كامل (Full-Duplex)","تسير البيانات في الاتجاهين في الوقت نفسه وبشكل مستقل.","المكالمة الهاتفية؛ إيثرنت الحديثة (أزواج ملتوية تفصل الإرسال عن الاستقبال)."]},
+g:{a:["تماثلي (Analog)","تتغيّر الإشارة باستمرار في السعة والتردد مثل موجة جيبية. استُخدمت تاريخيًا لنقل الصوت في خطوط الهاتف التقليدية (RTC)."],d:["رقمي (Digital)","الإشارة سلسلة قيم منفصلة تمثلها بتّات (0 و1). هو النمط المعتمد في الشبكات الحديثة والإنترنت لضمان الموثوقية والسرعة."]},
+c:{u:["Unicast · واحد إلى واحد","مصدر واحد ووجهة واحدة.","تصفّح الويب."],b:["Broadcast · واحد إلى الجميع","تُرسل إلى جميع الأجهزة في نطاق البثّ نفسه (الشبكة المحلية).","رسالة ARP لاكتشاف عنوان MAC."],m:["Multicast · واحد إلى مجموعة","تُرسل إلى مجموعة محددة من الأجهزة المشتركة دون إغراق بقية الأجهزة.","البثّ المباشر للفيديو، مؤتمرات الفيديو الجماعية."],a:["Anycast · واحد إلى الأقرب","تُرسل إلى مجموعة مستقبِلين محتملين لكنها تُسلَّم فقط إلى العقدة الأقرب أو الأفضل من حيث التوجيه.","IPv6، شبكات توزيع المحتوى (CDN)."]},
+w:{w:["سلكي (Wired)","وسائط مادية موجَّهة: الأزواج الملتوية (إيثرنت RJ45)، والكابلات المحورية، والألياف الضوئية (نبضات ضوئية وسرعات عالية جدًا).",["الأزواج الملتوية","الكابل المحوري","الألياف الضوئية"]],l:["لاسلكي (Wireless)","وسائط غير موجَّهة تعتمد على انتشار الموجات الكهرومغناطيسية في الفضاء.",["Wi-Fi","بلوتوث","4G/5G","الأقمار الصناعية"]]},
+qz:[["جهاز اللاسلكي (ووكي توكي) مثال على…",["Simplex","Half-duplex","Full-duplex"],1],["أي إشارة تستخدم البتّات 0 و1؟",["تماثلية","رقمية"],1],["رسالة ARP للبحث عن عنوان MAC تستخدم…",["Unicast","Broadcast","Anycast"],1],["أي وسط ينقل البيانات بنبضات ضوئية؟",["المحوري","الأزواج الملتوية","الألياف الضوئية"],2]]}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='en',el='tx',md='f',sg='a',cm='u',wm='w',qi=0,sc=0,done=false;
+try{L=localStorage.getItem('l')||navigator.language.slice(0,2)}catch(e){}
+if(!T[L])L='en';
+const t=()=>T[L];
+function btns(box,obj,cur,fn){const b=$(box);b.innerHTML='';for(const k in obj){const x=document.createElement('button');x.className='btn'+(k==cur?' on':'');x.textContent=obj[k][0].split(' · ')[0];x.onclick=()=>fn(k);b.appendChild(x)}}
+function fly(lane,rev,dur=1400){const d=document.createElement('i');d.className='pk';lane.appendChild(d);d.animate([{left:rev?'100%':'0%',opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.88},{left:rev?'0%':'100%',opacity:0}],{duration:dur,easing:'ease-in-out'}).onfinish=()=>d.remove()}
+function setLang(l){L=l;try{localStorage.setItem('l',l)}catch(e){}
+document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.title=t().title;
+$$('[data-i]').forEach(e=>e.textContent=t()[e.dataset.i]);$$('.lb').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+$('#send').textContent=t().send;rEl();rDir();rSig();rCast();rMed();rQ()}
+$$('.lb').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+/* 1 */
+const ic={tx:'💻',rx:'📱',ch:'🔌',pr:'📜'};
+function rEl(){const w=$('#tiles');w.innerHTML='';for(const k in ic){const b=document.createElement('button');b.className='tile'+(k==el?' on':'');b.innerHTML='<span>'+ic[k]+'</span>';b.append(t().e[k][0]);b.onclick=()=>{el=k;rEl()};w.appendChild(b)}$('#eld').textContent=t().e[el][1]}
+$('#send').onclick=()=>fly($('#l1'),false,1800);
+/* 2A */
+let dt,dn=0;
+function rDir(){btns('#mb',t().m,md,k=>{md=k;rDir()});const m=t().m[md];$('#mt').innerHTML='<b></b><br><span></span><br><i class="mu"></i>';
+$('#mt b').textContent=m[0];$('#mt span').textContent=m[1];$('#mt i').textContent=t().ex+': '+m[2];
+$('#d2').style.display=md=='f'?'':'none';clearInterval(dt);dn=0;
+const tick=()=>{if(md=='s')fly($('#d1'),false);else if(md=='h')fly($('#d1'),dn++%2==1);else{fly($('#d1'),false);fly($('#d2'),true)}};tick();dt=setInterval(tick,1700)}
+/* 2B */
+let ph=0;
+function rSig(){btns('#gb',t().g,sg,k=>{sg=k;rSig()});$('#gt').textContent=t().g[sg][1];$('#bits').textContent=sg=='d'?'1 0 1 1 0 0 1 0':''}
+(function loop(){ph+=1.2;let p='';for(let x=0;x<=300;x+=2){const y=sg=='a'?50+32*Math.sin((x+ph)/16):([1,0,1,1,0,0,1,0][Math.floor(((x+ph)%240)/30)]?22:78);p+=(x?'L':'M')+x+' '+y.toFixed(1)}
+$('#sg').setAttribute('d',p);requestAnimationFrame(loop)})();
+/* 2C */
+const S=[40,100],N=[[150,40],[250,30],[270,100],[250,170],[120,150]],TG={u:[2],b:[0,1,2,3,4],m:[1,3,4],a:[4]};let ct;
+(function(){let h='';N.forEach(n=>h+=`<line class="ln" x1="${S[0]}" y1="${S[1]}" x2="${n[0]}" y2="${n[1]}"/>`);
+N.forEach((n,i)=>h+=`<circle class="nd" id="n${i}" cx="${n[0]}" cy="${n[1]}" r="11"/>`);
+h+=`<circle cx="${S[0]}" cy="${S[1]}" r="15" fill="var(--bl)"/><text x="${S[0]}" y="${S[1]+5}" text-anchor="middle" font-size="14">💻</text>`;$('#cs').innerHTML=h})();
+function rCast(){btns('#cb',t().c,cm,k=>{cm=k;rCast()});const c=t().c[cm];$('#ct').innerHTML='<span></span><br><i class="mu"></i>';$('#ct span').textContent=c[1];$('#ct i').textContent=t().ex+': '+c[2];
+clearInterval(ct);const go=()=>{N.forEach((n,i)=>{const e=$('#n'+i),hit=TG[cm].includes(i);e.setAttribute('class','nd '+(hit?'hit':'dim'));
+if(!hit)return;const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('cx',S[0]);p.setAttribute('cy',S[1]);p.setAttribute('r',6);p.setAttribute('fill','var(--hi)');$('#cs').appendChild(p);
+p.animate([{transform:'translate(0px,0px)',opacity:1},{transform:`translate(${n[0]-S[0]}px,${n[1]-S[1]}px)`,opacity:1}],{duration:1100,easing:'ease-in-out'}).onfinish=()=>p.remove()})};go();ct=setInterval(go,2000)}
+/* 2D */
+function rMed(){btns('#wb',t().w,wm,k=>{wm=k;rMed()});const w=t().w[wm];
+$('#wv').innerHTML=wm=='w'?'<div class="wire"><i></i></div>':'<span class="rg"></span><span class="rg" style="animation-delay:.8s"></span><span class="rg" style="animation-delay:1.6s"></span><span class="ant">📡</span>';
+$('#wd').textContent=w[1];$('#wc').innerHTML='';w[2].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=i*.12+'s';$('#wc').appendChild(s)})}
+/* quiz */
+function rQ(){const b=$('#qz'),Q=t().qz;b.innerHTML='';
+if(qi>=Q.length){b.innerHTML='<p class="q"></p>';b.firstChild.textContent=t().score+': '+sc+' / '+Q.length+(sc==Q.length?' 🏆':' 👍');const r=document.createElement('button');r.className='btn on';r.textContent=t().again;r.onclick=()=>{qi=0;sc=0;rQ()};b.appendChild(r);return}
+const q=Q[qi];const p=document.createElement('p');p.className='q';p.textContent=(qi+1)+'/'+Q.length+' · '+q[0];b.appendChild(p);
+q[1].forEach((o,i)=>{const x=document.createElement('button');x.className='btn opt';x.textContent=o;x.onclick=()=>{if(b.dataset.d==qi)return;b.dataset.d=qi;if(i==q[2])sc++;
+$$('.opt').forEach((y,j)=>{if(j==q[2])y.classList.add('ok');else if(j==i)y.classList.add('no')});
+const n=document.createElement('button');n.className='btn on';n.textContent=t().next;n.onclick=()=>{qi++;rQ()};b.appendChild(n);
+x.insertAdjacentText('beforeend',i==q[2]?' ✓':' ✗')};b.appendChild(x)})}
+/* reveal + progress */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08}):null;
+$$('.card').forEach(c=>io?io.observe(c):c.classList.add('in'));
+addEventListener('scroll',()=>{$('#pg').style.width=100*scrollY/Math.max(1,document.body.scrollHeight-innerHeight)+'%'});
+setLang(L);
+</script></body></html>
